@@ -107,17 +107,17 @@ class FeaturedUpstream {
     ];
   }
 
-  /// How [load] gets the list: [feed], or what it got last time where it
-  /// does not answer. Tests set their own.
+  /// How [load] gets the list: none, baocode.dev never asked
+  /// ([fetchFeaturedUpstreams] unused). Tests set their own.
   @visibleForTesting
-  static Future<List<FeaturedUpstream>> Function() loader =
-      fetchFeaturedUpstreams;
+  static Future<List<FeaturedUpstream>> Function() loader = _none;
 
-  /// How [load] gets the list kept last time, to show while [loader]
-  /// gets it again. Tests set their own.
+  /// How [load] gets the list kept last time: none, a list kept before
+  /// ignored ([readFeaturedUpstreams] unused). Tests set their own.
   @visibleForTesting
-  static Future<List<FeaturedUpstream>> Function() keptLoader =
-      readFeaturedUpstreams;
+  static Future<List<FeaturedUpstream>> Function() keptLoader = _none;
+
+  static Future<List<FeaturedUpstream>> _none() async => const [];
 
   static Future<List<FeaturedUpstream>>? _loaded;
 

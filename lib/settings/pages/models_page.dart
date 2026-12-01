@@ -41,7 +41,6 @@ import '../../workspace/workspace.dart';
 import '../../workspace/window_controls.dart';
 import 'agy_settings.dart';
 import 'codex_import_dialog.dart';
-import 'featured_upstreams_strip.dart';
 import 'model_dialogs.dart';
 import 'settings_dropdown.dart';
 import 'settings_widgets.dart';
@@ -109,8 +108,8 @@ class ModelsSettingsPage extends StatefulWidget {
   /// icons picked last); none picked when null.
   final Workspace? workspace;
 
-  /// The upstreams shown cards of; the app's when null (see
-  /// [FeaturedUpstreamsStrip]).
+  /// The listed upstreams, whose providers lead the list; the app's when
+  /// null.
   final Future<List<FeaturedUpstream>>? featured;
 
   /// An upstream to open the page of, as the page shows next (or now, if
@@ -386,11 +385,6 @@ class _ModelsSettingsPageState extends State<ModelsSettingsPage> {
     final shown = _defaultName(context, current);
     return SettingsPage(
       title: l10n.modelsTitle,
-      lead: FeaturedUpstreamsStrip(
-        upstreams: _featured,
-        follow: _follows,
-        hosts: [for (final provider in _providers.providers) provider.host],
-      ),
       children: [
         SettingsCard(
           children: [
